@@ -1,6 +1,3 @@
-"""Lille weather: best time to go running in the next 7 days.
-"""
-
 import requests
 import pandas as pd
 
@@ -13,9 +10,8 @@ CSV_FILE = "meteo_lille.csv"
 WEATHER_URL = "https://api.open-meteo.com/v1/forecast"
 AIR_QUALITY_URL = "https://air-quality-api.open-meteo.com/v1/air-quality"
 
-
+# Call the API and check that the response contains hourly data
 def call_api(url, params):
-    # Call the API and check that the response contains hourly data
     response = requests.get(url, params=params, timeout=30)
     response.raise_for_status()
     data = response.json()
@@ -23,9 +19,8 @@ def call_api(url, params):
         raise ValueError(f"Unexpected response: {data}")
     return data
 
-
+# Get hourly weather and daily sunrise & sunset times
 def fetch_weather():
-    # Get hourly weather and daily sunrise/sunset times
     params = {
         "latitude": LATITUDE,
         "longitude": LONGITUDE,
@@ -36,9 +31,8 @@ def fetch_weather():
     }
     return call_api(WEATHER_URL, params)
 
-
+# Get hourly air quality (the API returns only 5 days by default)
 def fetch_air_quality():
-    # Get hourly air quality (the API returns only 5 days by default)
     params = {
         "latitude": LATITUDE,
         "longitude": LONGITUDE,
@@ -48,9 +42,8 @@ def fetch_air_quality():
     }
     return call_api(AIR_QUALITY_URL, params)
 
-
+# Merge weather and air quality into one table and add useful columns
 def build_dataframe(weather_data, air_data):
-    # Merge weather and air quality into one table and add useful columns
     df_weather = pd.DataFrame(weather_data["hourly"])
     df_air = pd.DataFrame(air_data["hourly"])
     df = df_weather.merge(df_air, on="time", how="left")
@@ -69,9 +62,8 @@ def build_dataframe(weather_data, air_data):
     df["is_daylight"] = (df["time"] >= df["sunrise"]) & (df["time"] <= df["sunset"])
     return df
 
-
+# Print the number of rows and of missing values, before filling the gaps
 def check_data(df):
-    # Print the number of rows and of missing values, before filling the gaps
     expected_rows = FORECAST_DAYS * 24
     print(f"Rows: {len(df)} (expected {expected_rows})")
 
@@ -83,9 +75,8 @@ def check_data(df):
         print("Missing values per column:")
         print(missing_counts.to_string())
 
-
+# Treat the missing values by filling gaps of up to 3 hours inside the data, then drop the hours with no air quality data
 def fill_gaps(df):
-    # Fill gaps of up to 3 hours inside the data, then drop the hours with no air quality data
     df["european_aqi"] = df["european_aqi"].interpolate(limit=3, limit_area="inside")
     df["pm2_5"] = df["pm2_5"].interpolate(limit=3, limit_area="inside")
 
@@ -94,9 +85,8 @@ def fill_gaps(df):
     print(f"Dropped {rows_before - len(df)} hours without air quality data")
     return df
 
-
+# Give each hour a score from 0 to 100 for running conditions
 def running_score(row):
-    # Give each hour a score from 0 to 100 for running conditions
     score = 0
 
     temperature = row["temperature_2m"]
@@ -135,26 +125,20 @@ def running_score(row):
         score = score * 0.7
     return score
 
-
+# Save the table as a CSV file to import into Power BI
 def save_csv(df):
-    # Save the table as a CSV file to import into Power BI
     df.to_csv(CSV_FILE, index=False, encoding="utf-8")
     print(f"File saved: {CSV_FILE}")
 
-
+# Run all the steps in order
 def main():
-    # Run all the steps in order
     weather_data = fetch_weather()
     air_data = fetch_air_quality()
 
     df = build_dataframe(weather_data, air_data)
     check_data(df)
     df = fill_gaps(df)
+    df = df[df["hour"].between(7, 21)].copy() #Keep only the running hours from 7am to 21pm
     df["score"] = df.apply(running_score, axis=1)
 
     save_csv(df)
-    
-
-
-if __name__ == "__main__":
-    main()
