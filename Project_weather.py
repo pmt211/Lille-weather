@@ -142,3 +142,6 @@ def main():
     df["score"] = df.apply(running_score, axis=1)
 
     save_csv(df)
+
+if __name__ == "__main__":
+    main()
