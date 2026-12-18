@@ -129,6 +129,12 @@ def running_score(row):
 def save_csv(df):
     df.to_csv(CSV_FILE, index=False, encoding="utf-8")
     print(f"File saved: {CSV_FILE}")
+    
+# Mark the best hour of each day (the first one if there are ties)
+def mark_best_hours(df):
+    best_index = df.groupby("date")["score"].idxmax()
+    df["is_best_of_day"] = df.index.isin(best_index)
+    return df
 
 # Run all the steps in order
 def main():
@@ -140,6 +146,7 @@ def main():
     df = fill_gaps(df)
     df = df[df["hour"].between(7, 21)].copy() #Keep only the running hours from 7am to 21pm
     df["score"] = df.apply(running_score, axis=1)
+    df = mark_best_hours(df)
 
     save_csv(df)
 
