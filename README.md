@@ -65,7 +65,7 @@ Each hour earns points from four conditions, up to 100 in total.
 | | 21 to 40 | 18 |
 | | 41 to 60 | 8 |
 
-If the hour is before sunrise or after sunset, the score is multiplied by 0.7.
+If the hour is before sunrise or after sunset, the score is multiplied by 0.7 (since I prefer running during daylight).
 
 I picked these thresholds myself, based on what I personally like in running weather. I haven't checked them against any research, so the score is a rough guide, not a science.
 
