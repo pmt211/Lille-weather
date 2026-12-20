@@ -22,7 +22,7 @@ Best score, best day and best hour, plus a table with the best hour of each day.
 **Page 2: Overview**
 A day slicer, three cards (rainy hours, good hours with a score of 70 or more, and the average score), the lowest temperature per day, a heatmap of the score by day and hour, and the average score per day.
 
-![Page 2](images/page2.png)
+![Page 2](images/Page 2.png)
 
 ## How it works
 
