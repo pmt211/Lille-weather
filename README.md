@@ -4,9 +4,9 @@ When is the best time to go running in Lille over the next 5 days?
 
 ## Why I built this
 
-I'm trying to build a running habit. Every time I wanted to go for a run, I had to open a weather forecast and go through it hour by hour to decide when. It's a small step, but small steps make easy excuses not to go.
+I'm trying to build a running habit. However, every time I wanted to go for a run, I had to open a weather forecast and go through it hour by hour to decide when. It's a small step, but small steps make easy excuses not to go.
 
-So I built this to answer the question in one look. I open the dashboard and see the best time to run in the next 5 days, so deciding takes seconds. The easier it is to decide, the easier it is to actually go.
+So I built this to answer the question in one look. I open the dashboard and see the best time to run in the upcoming days, so deciding takes seconds. The easier it is to decide, the easier it is to actually go.
 
 ## What it does
 
@@ -17,7 +17,7 @@ This project pulls hourly weather and air quality forecasts, gives every hour a 
 **Page 1: Best time**
 Best score, best day and best hour, plus a table with the best hour of each day. Selecting a row shows the conditions for that hour: temperature, chance of rain, wind, air quality, dust (PM2.5) and sunrise and sunset. Air quality and dust come with a short label such as "Good" or "Clean air".
 
-![Page 1](images/page1.png)
+
 
 **Page 2: Overview**
 A day slicer, three cards (rainy hours, good hours with a score of 70 or more, and the average score), the lowest temperature per day, a heatmap of the score by day and hour, and the average score per day.
