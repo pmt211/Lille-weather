@@ -4,9 +4,9 @@ When is the best time to go running in Lille over the next 5 days?
 
 ## Why I built this
 
-I'm trying to build a running habit. However, every time I wanted to go for a run, I had to open a weather forecast and go through it hour by hour to decide when. It's a small step, but small steps make easy excuses not to go.
+I'm trying to build a running habit. However, every time I wanted to go for a run, I had to open a weather forecast and go through it hour by hour to decide when. It's a small step, but even small steps like that can make me procrastinate.
 
-So I built this to answer the question in one look. I open the dashboard and see the best time to run in the upcoming days, so deciding takes seconds. The easier it is to decide, the easier it is to actually go.
+So I built this to answer the question in one look. I open the dashboard and see the best time to run in the upcoming days, so deciding takes seconds. In other words, the easier it is to decide, the easier it is to actually go.
 
 ## What it does
 
@@ -97,11 +97,3 @@ requirements.txt               Python dependencies
 meteo_lille.csv                latest forecast data, updated daily
 images/                        dashboard screenshots
 ```
-
-## Limitations and next steps
-
-- The CSV is overwritten each day, so the dashboard shows the current forecast only, with no history. Keeping past runs would allow a comparison of forecast and actual weather.
-- Hours that have already passed today are still in the data, so the best hour can be one that is already gone. A next step is to drop past hours.
-- The scoring rules are subjective. A next step is to make them configurable, or to show how much each condition contributes to the score.
-- The report refreshes by hand in Power BI Desktop. It is not published online.
-- Because the data only covers 7am to 9pm, the daily minimum temperature on the dashboard is the daytime minimum, not the overnight one.
