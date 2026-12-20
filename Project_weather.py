@@ -84,6 +84,11 @@ def fill_gaps(df):
     df = df.dropna(subset=["european_aqi", "pm2_5"]).copy()
     print(f"Dropped {rows_before - len(df)} hours without air quality data")
     return df
+    
+# Keep only the days that have all 15 running hours
+def keep_full_days(df):
+    hours_per_day = df.groupby("date")["hour"].transform("count")
+    return df[hours_per_day == 15].copy()
 
 # Give each hour a score from 0 to 100 for running conditions
 def running_score(row):
@@ -145,6 +150,7 @@ def main():
     check_data(df)
     df = fill_gaps(df)
     df = df[df["hour"].between(7, 21)].copy() #Keep only the running hours from 7am to 21pm
+    df = keep_full_days(df)
     df["score"] = df.apply(running_score, axis=1)
     df = mark_best_hours(df)
 
