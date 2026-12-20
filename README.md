@@ -4,7 +4,7 @@ When should I go running in Lille over the next few days?
 
 ## Why I made this
 
-I'm trying to build a running habit, and I kept finding excuses. One of them was the weather. Before every run I had to open a forecast and scroll through it hour by hour to work out when to go. It's a tiny step, but it was enough to put me off.
+I'm trying to build a running habit, and I kept finding excuses. One of them was the weather. In fact, before every run I had to open a forecast and scroll through it hour by hour to work out when to go. It's a tiny step, but it was enough to put me off.
 
 So I built a dashboard that answers the question in one look. I open it, see the best hour of each day, and decide in a few seconds. If deciding is easy, actually going should be easier too.
 
@@ -98,12 +98,10 @@ images/                        dashboard screenshots
 ```
 
 ## Limitations
-
+Some of the limits that I identified throughout the making of this project are: 
 - The CSV is overwritten every day, so there is no history. Keeping old runs would let me compare the forecast with what actually happened.
-- Hours that have already passed today are still in the data, so the best hour can be one that is already gone. I'd like to drop those.
 - The scoring rules are my own and not validated.
 - The report only refreshes by hand in Power BI Desktop. It isn't published online.
-- The data only covers 7am to 9pm, so the daily lowest temperature is the daytime lowest, not the overnight one.
 
 ## Tools
 
