@@ -73,7 +73,7 @@ I picked these thresholds myself, based on what I personally like in running wea
 
 | Source | Variables |
 |---|---|
-| [Open-Meteo forecast API](https://open-meteo.com/) | temperature, rain, rain probability, wind speed, sunrise, sunset |
+| [Open-Meteo forecast API](https://open-meteo.com/en/docs) | temperature, rain, rain probability, wind speed, sunrise, sunset |
 | [Open-Meteo air quality API](https://open-meteo.com/en/docs/air-quality-api) | European AQI, PM2.5 |
 
 The air quality forecast is shorter than the weather one, so the dashboard usually ends up with 4 or 5 full days (60 or 75 hours), depending on when the script runs.
