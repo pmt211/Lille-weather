@@ -17,12 +17,12 @@ This project pulls hourly weather and air quality forecasts, gives every hour a 
 **Page 1: Best time**
 Best score, best day and best hour, plus a table with the best hour of each day. Selecting a row shows the conditions for that hour: temperature, chance of rain, wind, air quality, dust (PM2.5) and sunrise and sunset. Air quality and dust come with a short label such as "Good" or "Clean air".
 
-
+![Page 1](images/Page%201.png)
 
 **Page 2: Overview**
 A day slicer, three cards (rainy hours, good hours with a score of 70 or more, and the average score), the lowest temperature per day, a heatmap of the score by day and hour, and the average score per day.
 
-![Page 2](images/Page 2.png)
+![Page 2](images/Page%202.png)
 
 ## How it works
 
